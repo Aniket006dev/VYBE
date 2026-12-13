@@ -1,31 +1,36 @@
 # VYBE
 
-VYBE is a premium event discovery and ticket booking platform. This repository is being built in reviewable phases from the product specification.
-
-## Phase 1: public discovery foundation
-
-The current phase provides a responsive React/Vite landing page and the initial visual system. The event cards are illustrative UI content only: there is no backend, authentication, or booking behavior in this phase. Ticket purchases must not be represented as successful until the API is implemented and confirms them.
-
-## Technology
-
-- React and Vite
-- React Router, Axios, Lucide React, Framer Motion
-- Tailwind CSS (available alongside the custom design system)
-- React Hook Form and Zod dependencies reserved for validated forms in later phases
+VYBE is an event discovery and ticket booking app with a React/Vite frontend and an Express/Mongoose API.
 
 ## Run locally
 
+Start the API and frontend in separate terminals:
+
 ```sh
+cd backend
+npm install
+copy .env.example .env
+npm run dev
+```
+
+```sh
+cd frontend
 npm install
 npm run dev
 ```
 
-The app runs on the local URL printed by Vite. Use `npm run build` to create a production build and `npm run preview` to serve it locally.
+The frontend calls `http://localhost:4000/api` by default. Set `VITE_API_URL` in `frontend/.env` to use a different API address. Backend configuration is documented in `backend/.env.example`.
 
-## Planned architecture
+## Render deployment
 
-The implementation will grow into a public application and a separate role-protected admin application, backed by an Express API and MongoDB. Business rules will live in services; request validation and authorization will be enforced on the server. Booking seat adjustments must use atomic database updates. API and UI features will receive tests in their corresponding phases.
+The root `render.yaml` defines a Render Blueprint with a Node API and a static frontend. In Render, create a new Blueprint from the repository and provide the prompted values for `MONGODB_URI`, `SEED_ADMIN_EMAIL`, and `SEED_ADMIN_PASSWORD`. Render generates `JWT_SECRET`. The frontend API URL, production CORS origin, health check, and single-page-app rewrite are configured in the Blueprint.
 
-## Configuration
+Before deploying, commit the application folders and this Blueprint. This checkout currently has the `backend/` and `frontend/` folders untracked, so they will not be included in a deployment until they are committed. In Render, seed the admin once after the API is available by running `npm run seed:admin` from the backend service shell with its seed environment variables set.
 
-No secrets or environment configuration are needed for the landing page. A backend `.env.example` will be added with the API and database phase.
+Use a MongoDB replica set for booking and cancellation transactions; MongoDB Atlas provides this. Ensure the Atlas network access rules allow connections from the deployed API. API health is available at `/api/health`, and API documentation at `/api-docs`.
+
+## App capabilities
+
+- Public event discovery, registration, login, and booking history
+- Admin event management and booking search
+- User booking and cancellation with server-side authorization

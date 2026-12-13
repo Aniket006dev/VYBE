@@ -1,0 +1,21 @@
+module.exports = {
+  openapi: '3.0.3',
+  info: { title: 'VYBE API', version: '0.1.0', description: 'Authentication and event discovery API.' },
+  servers: [{ url: 'http://localhost:4000' }],
+  paths: {
+    '/api/auth/register': { post: { summary: 'Register a user', responses: { 201: { description: 'Account created' }, 400: { description: 'Invalid input' }, 409: { description: 'Email already registered' } } } },
+    '/api/auth/login': { post: { summary: 'Log in', responses: { 200: { description: 'Access token issued' }, 401: { description: 'Invalid credentials' } } } },
+    '/api/auth/me': { get: { summary: 'Get current user', security: [{ bearerAuth: [] }], responses: { 200: { description: 'Current account' }, 401: { description: 'Missing or invalid access token' } } } },
+    '/api/events': { get: { summary: 'List upcoming events', responses: { 200: { description: 'Paginated event list' } } }, post: { summary: 'Create event (admin)', security: [{ bearerAuth: [] }], responses: { 201: { description: 'Event created' }, 403: { description: 'Admin role required' } } } },
+    '/api/events/search': { get: { summary: 'Search upcoming events', parameters: ['q', 'name', 'venue', 'category', 'from', 'to', 'minPrice', 'maxPrice', 'sort', 'page', 'limit'].map((name) => ({ name, in: 'query', schema: { type: 'string' } })), responses: { 200: { description: 'Matching events and pagination' } } } },
+    '/api/events/{id}/book': { post: { summary: 'Book event tickets (authenticated)', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['tickets'], properties: { tickets: { type: 'integer', minimum: 1 } } } } } }, responses: { 201: { description: 'Booking confirmed and seats reserved' }, 409: { description: 'Event started or insufficient seats' } } } },
+    '/api/events/{id}': { get: { summary: 'Get event details', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }], responses: { 200: { description: 'Event details' }, 404: { description: 'Event not found' } } }, put: { summary: 'Update event (admin)', security: [{ bearerAuth: [] }], responses: { 200: { description: 'Event updated' } } }, delete: { summary: 'Delete event (admin)', security: [{ bearerAuth: [] }], responses: { 204: { description: 'Event deleted' } } } },
+    '/api/bookings/me': { get: { summary: 'List the current user’s bookings', security: [{ bearerAuth: [] }], responses: { 200: { description: 'Bookings with event summaries' } } } },
+    '/api/bookings/{id}/cancel': { post: { summary: 'Cancel an owned booking before the event starts', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }], responses: { 200: { description: 'Booking cancelled and seats restored' }, 404: { description: 'Booking not found for this account' }, 409: { description: 'Booking already cancelled or event has started' } } } },
+    '/api/events/{id}/add-seats': { post: { summary: 'Add event seats (admin)', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['seats'], properties: { seats: { type: 'integer', minimum: 1 } } } } } }, responses: { 200: { description: 'Seat capacity and availability updated' } } } },
+    '/api/admin/overview': { get: { summary: 'Admin overview metrics', security: [{ bearerAuth: [] }], responses: { 200: { description: 'Event, booking and seat totals' }, 403: { description: 'Admin role required' } } } },
+    '/api/admin/events': { get: { summary: 'Search all events (admin)', security: [{ bearerAuth: [] }], responses: { 200: { description: 'Paginated event management list' } } } },
+    '/api/admin/bookings': { get: { summary: 'Search all bookings (admin)', security: [{ bearerAuth: [] }], responses: { 200: { description: 'Paginated booking management list' } } } },
+  },
+  components: { securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } } },
+}

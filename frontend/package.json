@@ -7,33 +7,28 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "test": "vitest run"
+    "lint": "eslint ."
   },
   "dependencies": {
+    "@hookform/resolvers": "latest",
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
+    "axios": "latest",
+    "framer-motion": "latest",
+    "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "react-router-dom": "latest",
-    "lucide-react": "latest",
-    "framer-motion": "latest",
-    "axios": "latest",
     "react-hook-form": "latest",
-    "zod": "latest",
-    "@hookform/resolvers": "latest"
+    "react-router-dom": "latest",
+    "vite": "latest",
+    "zod": "latest"
   },
   "devDependencies": {
-    "tailwindcss": "latest",
+    "@eslint/js": "latest",
     "@tailwindcss/vite": "latest",
     "eslint": "latest",
-    "@eslint/js": "latest",
-    "globals": "latest",
     "eslint-plugin-react-hooks": "latest",
     "eslint-plugin-react-refresh": "latest",
-    "@testing-library/jest-dom": "latest",
-    "@testing-library/react": "latest",
-    "jsdom": "latest",
-    "vitest": "latest"
+    "globals": "latest",
+    "tailwindcss": "latest"
   }
 }
