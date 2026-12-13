@@ -5,9 +5,9 @@ const validate = require('../middleware/validate.cjs')
 const { bookingListSchema, eventListSchema } = require('../validators/admin.cjs')
 
 const router = express.Router()
-router.use(authenticate, requireRole('ADMIN'))
-router.get('/overview', adminController.overview)
-router.get('/events', validate(eventListSchema, 'query'), adminController.listEvents)
-router.get('/bookings', validate(bookingListSchema, 'query'), adminController.listBookings)
+router.use(authenticate)
+router.get('/overview', requireRole('ADMIN'), adminController.overview)
+router.get('/events', requireRole('ADMIN'), validate(eventListSchema, 'query'), adminController.listEvents)
+router.get('/bookings', requireRole('ADMIN'), validate(bookingListSchema, 'query'), adminController.listBookings)
 
 module.exports = router

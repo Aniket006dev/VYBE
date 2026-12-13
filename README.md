@@ -27,6 +27,7 @@ The root `render.yaml` defines a Render Blueprint with a Node API and a static f
 
 Before deploying, commit the application folders and this Blueprint. This checkout currently has the `backend/` and `frontend/` folders untracked, so they will not be included in a deployment until they are committed. In Render, seed the admin once after the API is available by running `npm run seed:admin` from the backend service shell with its seed environment variables set.
 
+
 Use a MongoDB replica set for booking and cancellation transactions; MongoDB Atlas provides this. Ensure the Atlas network access rules allow connections from the deployed API. API health is available at `/api/health`, and API documentation at `/api-docs`.
 
 ## App capabilities
