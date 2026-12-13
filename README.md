@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-The frontend calls `http://localhost:4000/api` by default. Set `VITE_API_URL` in `frontend/.env` to use a different API address. Backend configuration is documented in `backend/.env.example`.
+The frontend calls `http://localhost:4000/api` by default. Set `backend_API_URL` in `frontend/.env` to use a different API address. Backend configuration is documented in `backend/.env.example`.
 
 ## Render deployment
 
