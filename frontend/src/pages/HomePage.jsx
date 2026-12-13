@@ -6,6 +6,7 @@ import api, { apiErrorMessage } from '../services/api.js'
 import EventCard from '../components/EventCard.jsx'
 
 const categories = ['Music', 'Food & drink', 'Arts & culture', 'Outdoors', 'Nightlife']
+const tickerItems = ['MAKE A NIGHT OF IT', '✳', 'FIND YOUR PEOPLE', '✳', 'GO SOMEWHERE NEW', '✳']
 
 function HomePage() {
   const navigate = useNavigate()
@@ -56,7 +57,7 @@ function HomePage() {
         <div className="hero-index"><span>01</span><i /><span>03</span></div>
       </section>
 
-      <section className="ticker" aria-label="Popular event categories"><div className="ticker-track"><span>MAKE A NIGHT OF IT</span><b>✳</b><span>FIND YOUR PEOPLE</span><b>✳</b><span>GO SOMEWHERE NEW</span><b>✳</b><span>MAKE A NIGHT OF IT</span><b>✳</b><span>FIND YOUR PEOPLE</span><b>✳</b><span>GO SOMEWHERE NEW</span></div></section>
+      <section className="ticker" aria-label="Popular event categories"><div className="ticker-track">{[0, 1].map((group) => <div className="ticker-group" aria-hidden={group === 1 ? 'true' : undefined} key={group}>{Array.from({ length: 4 }, (_, repeat) => tickerItems.map((item, index) => index % 2 === 0 ? <span key={`${repeat}-${index}`}>{item}</span> : <b key={`${repeat}-${index}`}>{item}</b>))}</div>)}</div></section>
 
       <section className="events-section section-wrap" id="upcoming">
         <div className="section-heading"><div><div className="eyebrow section-eyebrow">YOUR CITY, IN FULL COLOR</div><h2>Plans worth <em>making.</em></h2></div><Link className="text-link" to="/events">Explore all events <ArrowRight size={17} /></Link></div>
