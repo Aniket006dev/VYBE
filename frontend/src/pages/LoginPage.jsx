@@ -10,10 +10,10 @@ const demoAdmin = import.meta.env.DEV ? {
   email: 'vybeAdmin@gmail.com',
   password: 'vybeAdmin12345678@',
 } : null
-const demoCustomer = import.meta.env.DEV ? {
+const demoCustomer = {
   email: 'customer@vybe.demo',
   password: 'CustomerDemo123!',
-} : null
+}
 
 function LoginPage() {
   const { user, login } = useAuth()
@@ -42,19 +42,22 @@ function LoginPage() {
         {errors.root && <p className="form-error" role="alert">{errors.root.message}</p>}
         <button className="button button-dark full-button" disabled={isSubmitting}>{isSubmitting ? 'Logging in…' : 'Log in'}</button>
       </form>
-      {demoAdmin && <section className="demo-access" aria-label="Admin login credentials">
-        <div className="demo-access-heading"><span className="eyebrow section-eyebrow">ADMIN ACCESS</span><span>Development login</span></div>
-        <button className="demo-account demo-account-fill" type="button" onClick={() => {
+      <section className="demo-access" aria-label="Admin access">
+        <div className="demo-access-heading"><span className="eyebrow section-eyebrow">ADMIN ACCESS</span><span>{demoAdmin ? 'Development login' : 'Restricted in production'}</span></div>
+        {demoAdmin ? <button className="demo-account demo-account-fill" type="button" onClick={() => {
           setValue('email', demoAdmin.email, { shouldValidate: true })
           setValue('password', demoAdmin.password, { shouldValidate: true })
         }}>
           <span className="demo-account-role">Admin</span>
           <span className="demo-account-credentials"><span>Email <strong>{demoAdmin.email}</strong></span><span>Password <strong>{demoAdmin.password}</strong></span></span>
           <span className="demo-account-action">Fill login</span>
-        </button>
-      </section>}
-      {demoCustomer && <section className="demo-access" aria-label="Customer demo login">
-        <div className="demo-access-heading"><span className="eyebrow section-eyebrow">CUSTOMER DEMO</span><span>Development login</span></div>
+        </button> : <div className="demo-account">
+          <span className="demo-account-role">Admin</span>
+          <span className="demo-account-credentials">Production admin demo credentials are not exposed.</span>
+        </div>}
+      </section>
+      <section className="demo-access" aria-label="Customer demo login">
+        <div className="demo-access-heading"><span className="eyebrow section-eyebrow">CUSTOMER DEMO</span><span>Demo login</span></div>
         <button className="demo-account demo-account-fill" type="button" onClick={() => {
           setValue('email', demoCustomer.email, { shouldValidate: true })
           setValue('password', demoCustomer.password, { shouldValidate: true })
@@ -63,7 +66,7 @@ function LoginPage() {
           <span className="demo-account-credentials"><span>Email <strong>{demoCustomer.email}</strong></span><span>Password <strong>{demoCustomer.password}</strong></span></span>
           <span className="demo-account-action">Fill login</span>
         </button>
-      </section>}
+      </section>
       <div className="auth-switch">New to VYBE? <Link to="/register">Create an account <span>→</span></Link></div>
     </div></main>
   )
